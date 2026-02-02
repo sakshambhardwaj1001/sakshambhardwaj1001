@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Form (AJAX)</title>
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+</head>
+
+<body>
+
+<h2>Employee Details</h2>
+
+<form id="empForm">
+    Employee ID: <input type="text" name="eid"><br><br>
+    Employee Name: <input type="text" name="ename"><br><br>
+    Date of Birth: <input type="date" name="dob"><br><br>
+    Designation: <input type="text" name="designation"><br><br>
+    Salary: <input type="number" name="salary"><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<br>
+<div id="res"></div>
+
+<script>
+$(document).ready(function(){
+    $("#empForm").submit(function(e){
+        e.preventDefault(); // prevent page refresh
+
+        $.ajax({
+            url: "employee.php",
+            type: "post",
+            data: $("#empForm").serialize(),
+
+            beforeSend: function(){
+                $("#res").text("Processing...");
+            },
+
+            success: function(response){
+                $("#res").html(response);
+            },
+
+            error: function(){
+                $("#res").text("Error while sending data");
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
